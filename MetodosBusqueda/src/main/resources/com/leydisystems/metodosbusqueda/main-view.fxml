@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.leydisystems.metodosbusqueda.controller.MainController"
+            prefHeight="720.0"
+            prefWidth="1150.0"
+            style="-fx-background-color: #F4F6FA;">
+
+    <!-- TOP -->
+    <top>
+        <VBox spacing="12"
+              style="-fx-background-color: white;"
+              BorderPane.alignment="CENTER">
+
+            <padding>
+                <Insets top="18" right="22" bottom="18" left="22"/>
+            </padding>
+
+            <VBox spacing="4"
+                  style="-fx-background-color: #263B80;
+                         -fx-background-radius: 12;
+                         -fx-padding: 16;">
+
+                <Label text="MÉTODOS DE BÚSQUEDA"
+                       style="-fx-text-fill: white;
+                              -fx-font-size: 23px;
+                              -fx-font-weight: bold;"/>
+
+                <Label text="Sistema de búsqueda y análisis de algoritmos"
+                       style="-fx-text-fill: #DCE5FF;
+                              -fx-font-size: 12px;"/>
+            </VBox>
+
+            <Label text="INGRESA LOS NÚMEROS"
+                   style="-fx-font-size: 12px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #263B80;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+
+                <TextField fx:id="numberField"
+                           promptText="Ejemplo: 15, 8, 30, 12, 5"
+                           HBox.hgrow="ALWAYS"
+                           style="-fx-background-color: #F4F6FA;
+                                  -fx-background-radius: 7;
+                                  -fx-border-color: #DCE2EF;
+                                  -fx-border-radius: 7;
+                                  -fx-padding: 10;"/>
+
+                <Button text="AGREGAR"
+                        onAction="#addNumbers"
+                        style="-fx-background-color: #2878D0;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 7;
+                               -fx-padding: 10 18;"/>
+
+                <Button text="ALEATORIOS"
+                        onAction="#generateRandom"
+                        style="-fx-background-color: #159B83;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 7;
+                               -fx-padding: 10 18;"/>
+
+            </HBox>
+
+            <Label text="NÚMERO QUE DESEAS BUSCAR"
+                   style="-fx-font-size: 12px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #263B80;"/>
+
+            <TextField fx:id="searchField"
+                       promptText="Escribe el valor que deseas encontrar"
+                       maxWidth="350"
+                       style="-fx-background-color: #F4F6FA;
+                              -fx-background-radius: 7;
+                              -fx-border-color: #DCE2EF;
+                              -fx-border-radius: 7;
+                              -fx-padding: 10;"/>
+
+        </VBox>
+    </top>
+
+    <!-- LEFT -->
+    <left>
+        <VBox spacing="9"
+              prefWidth="195"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 12;
+                     -fx-padding: 15;"
+              BorderPane.alignment="CENTER">
+
+            <Label text="MÉTODOS"
+                   style="-fx-font-size: 14px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #263B80;"/>
+
+            <Label text="Búsqueda interna"
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #8290A8;"/>
+
+            <Button text="Secuencial"
+                    onAction="#sequentialSearch"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #4057A5;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 7;
+                           -fx-padding: 10;"/>
+
+            <Button text="Binaria"
+                    onAction="#binarySearch"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #4057A5;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 7;
+                           -fx-padding: 10;"/>
+
+            <Button text="Por salto"
+                    onAction="#jumpSearch"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #4057A5;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 7;
+                           -fx-padding: 10;"/>
+
+            <Button text="Interpolación"
+                    onAction="#interpolationSearch"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #4057A5;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 7;
+                           -fx-padding: 10;"/>
+
+            <Button text="Exponencial"
+                    onAction="#exponentialSearch"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #4057A5;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 7;
+                           -fx-padding: 10;"/>
+
+        </VBox>
+    </left>
+
+    <!-- CENTER -->
+    <center>
+        <VBox spacing="10"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 12;
+                     -fx-padding: 15;"
+              BorderPane.alignment="CENTER">
+
+            <Label text="LISTA ORIGINAL"
+                   style="-fx-font-size: 13px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #263B80;"/>
+
+            <TextArea fx:id="originalArea"
+                      editable="false"
+                      wrapText="true"
+                      prefHeight="85"
+                      style="-fx-control-inner-background: #F1F4FA;
+                             -fx-background-radius: 7;
+                             -fx-font-size: 13px;"/>
+
+            <Label text="PROCEDIMIENTO DE BÚSQUEDA"
+                   style="-fx-font-size: 13px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #263B80;"/>
+
+            <TextArea fx:id="procedureArea"
+                      editable="false"
+                      wrapText="true"
+                      VBox.vgrow="ALWAYS"
+                      style="-fx-control-inner-background: #F8F9FC;
+                             -fx-font-family: 'Consolas';
+                             -fx-font-size: 12px;"/>
+
+        </VBox>
+    </center>
+
+    <!-- RIGHT -->
+    <right>
+        <VBox spacing="13"
+              prefWidth="225"
+              style="-fx-background-color: white;
+                     -fx-background-radius: 12;
+                     -fx-padding: 15;"
+              BorderPane.alignment="CENTER">
+
+            <Label text="RESULTADOS"
+                   style="-fx-font-size: 14px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #263B80;"/>
+
+            <VBox spacing="7"
+                  style="-fx-background-color: #F1F4FA;
+                         -fx-background-radius: 8;
+                         -fx-padding: 12;">
+
+                <Label text="TIEMPO DE EJECUCIÓN"
+                       style="-fx-font-size: 10px;
+                              -fx-text-fill: #65708A;
+                              -fx-font-weight: bold;"/>
+
+                <Label fx:id="timeLabel"
+                       text="0.000000 ms"
+                       style="-fx-font-size: 17px;
+                              -fx-text-fill: #263B80;
+                              -fx-font-weight: bold;"/>
+            </VBox>
+
+            <VBox spacing="7"
+                  style="-fx-background-color: #F1F4FA;
+                         -fx-background-radius: 8;
+                         -fx-padding: 12;">
+
+                <Label text="COMPARACIONES"
+                       style="-fx-font-size: 10px;
+                              -fx-text-fill: #65708A;
+                              -fx-font-weight: bold;"/>
+
+                <Label fx:id="countLabel"
+                       text="0"
+                       style="-fx-font-size: 20px;
+                              -fx-text-fill: #263B80;
+                              -fx-font-weight: bold;"/>
+            </VBox>
+
+            <Label text="RESULTADO"
+                   style="-fx-font-size: 13px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #263B80;"/>
+
+            <TextArea fx:id="resultArea"
+                      editable="false"
+                      wrapText="true"
+                      prefHeight="170"
+                      style="-fx-control-inner-background: #EAF7F2;
+                             -fx-font-size: 12px;
+                             -fx-text-fill: #14765D;"/>
+
+        </VBox>
+    </right>
+
+    <!-- BOTTOM -->
+    <bottom>
+        <HBox spacing="10"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: #E6EAF2;
+                     -fx-padding: 12 20;">
+
+            <Label fx:id="messageLabel"
+                   text="Listo para trabajar. Ingresa tus números."
+                   style="-fx-text-fill: #263B80;
+                          -fx-font-size: 11px;"
+                   HBox.hgrow="ALWAYS"/>
+
+            <Button text="LIMPIAR TODO"
+                    onAction="#clearAll"
+                    style="-fx-background-color: #D9534F;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 7;
+                           -fx-padding: 9 18;"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>
